@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Список курсов</title>
+</head>
+<body>
+<table>
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Название</th>
+            <th>Цена</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr data-th-each="course : ${courses}">
+            <td data-th-text="${course.id}"></td>
+            <td><a data-th-href="@{/courses/{courseId}(courseId=${course.id})}"
+                                               data-th-text="${course.name}"></a></td>
+            <td data-th-text="${course.price}"></td>
+        </tr>
+    </tbody>
+</table>
+</body>
+</html>

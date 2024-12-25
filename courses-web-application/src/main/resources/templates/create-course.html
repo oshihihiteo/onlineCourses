@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Создание нового курса</title>
+</head>
+<body>
+<form method="post" action="/courses/create">
+    <label>
+        Название:<br>
+        <input type="text" name="name">
+    </label><br>
+    <label>
+        Описание:<br>
+        <textarea name="description"></textarea>
+    </label><br>
+    <label>
+        Цена:<br>
+        <input type="number" name="price" step="0.01">
+    </label><br>
+    <label>
+        Длительность (дней):<br>
+        <input type="number" name="duration">
+    </label><br>
+    <button type="submit">Создать</button>
+</form>
+
+</body>
+</html>

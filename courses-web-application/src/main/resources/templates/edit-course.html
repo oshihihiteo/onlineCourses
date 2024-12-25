@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактирование курса </title>
+</head>
+<body>
+<form method="post" data-th-action="@{/courses/{id}/edit(id=${course.id})}">
+    <label>
+        Название:<br>
+        <input type="text" name="name" data-th-value="${course.name}">
+    </label><br>
+    <label>
+        Описание:<br>
+        <textarea name="description" data-th-text="${course.description}"></textarea>
+    </label><br>
+    <label>
+        Цена:<br>
+        <input type="number" name="price" data-th-value="${course.price}" step="0.01">
+    </label><br>
+    <label>
+        Длительность (дней):<br>
+        <input type="number" name="duration" data-th-value="${course.duration}">
+    </label><br>
+    <button type="submit">Записать</button>
+
+</form>
+
+<form method="post" data-th-action="@{/courses/{id}/delete(id=${course.id})}">
+    <button type="submit">Удалить</button>
+</form>
+
+</body>
+</html>
