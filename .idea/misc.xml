@@ -7,6 +7,7 @@
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/courses-web-application/pom.xml" />
         <option value="$PROJECT_DIR$/courses-application/pom.xml" />
+        <option value="$PROJECT_DIR$/courses-service/pom.xml" />
       </list>
     </option>
     <option name="ignoredFiles">

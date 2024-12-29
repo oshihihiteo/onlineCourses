@@ -1,9 +1,10 @@
 package org.example.courseswebapplication.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.entity.Course;
 import org.example.courseswebapplication.payload.NewCoursePayload;
-import org.example.courseswebapplication.service.CourseService;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -14,11 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequiredArgsConstructor
 @RequestMapping("/courses")
 public class CoursesController {
-    private final CourseService courseService;
+    private final CoursesRestClient coursesRestClient;
 
     @GetMapping()
     public String getAllCourses(Model model){
-        model.addAttribute("courses", this.courseService.findAllCourses());
+        model.addAttribute("courses", this.coursesRestClient.findAllCourses());
         return "courses";
     }
     @GetMapping("/create")
@@ -28,10 +29,10 @@ public class CoursesController {
 
     @PostMapping("/create")
     public String createCourse(NewCoursePayload coursePayload){
-        Course course = this.courseService.createCourse(coursePayload.name(),
+        Course course = this.coursesRestClient.createCourse(coursePayload.name(),
                                         coursePayload.description(),
                                         coursePayload.price(),
                                         coursePayload.duration() );
-        return "redirect:/courses/" + course.getId();
+        return "redirect:/courses/" + course.id();
     }
 }

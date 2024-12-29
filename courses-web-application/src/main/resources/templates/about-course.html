@@ -5,17 +5,19 @@
     <title>Title</title>
 </head>
 <body>
-<h1><td data-th-text="${course.name}"></td> </h1>
+<div data-th-each="course: ${courseDisciplines}">
+<h1 data-th-text="${course.key}"></h1>
+
 <div>
-  <p><strong>Описание:</strong> <span th:text="${course.description}"></span></p>
-  <p><strong>Цена:</strong> <span th:text="${course.price}"></span></p>
-  <p><strong>Продолжительность:</strong> <span th:text="${course.duration}"></span> часов</p>
+<!--  <p><strong>Описание:</strong> <span th:text="${course.description}"></span></p>-->
+<!--  <p><strong>Цена:</strong> <span th:text="${course.price}"></span></p>-->
+<!--  <p><strong>Продолжительность:</strong> <span th:text="${course.duration}"></span> часов</p>-->
 </div>
 <a th:href="@{/courses}">К списку курсов</a>
 
 <h2>Дисциплины</h2>
 <ul>
-    <li th:each="discipline : ${disciplines}" th:text="${discipline.name}"></li>
-</ul>
+    <li data-th-each="discipline : ${course.value}" th:text="${discipline}"></li>
+</ul></div>
 </body>
 </html>
