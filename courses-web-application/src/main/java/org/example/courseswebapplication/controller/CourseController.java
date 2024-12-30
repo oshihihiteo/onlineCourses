@@ -1,9 +1,11 @@
 package org.example.courseswebapplication.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.courseswebapplication.client.CourseRestClient;
 import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.client.DisciplineRestClient;
 import org.example.courseswebapplication.entity.Course;
+import org.example.courseswebapplication.entity.CourseDTO;
 import org.example.courseswebapplication.payload.EditCoursePayload;
 
 import org.springframework.stereotype.Controller;
@@ -19,12 +21,11 @@ import java.util.Map;
 public class CourseController {
 
     private final CoursesRestClient coursesRestClient;
-    private final DisciplineRestClient disciplineRestClient;
+    private final CourseRestClient courseRestClient;
     @GetMapping
-    public String getCourse(@PathVariable("id") Long id, Model model) {
-        Map<String, List<String>> courseDisciplines = this.disciplineRestClient.getDisciplinesByCourse(id);
-        model.addAttribute("courseDisciplines", courseDisciplines);
-
+    public String getCourse(@PathVariable Long id, Model model) {
+        CourseDTO course = this.courseRestClient.findAboutCourses(id);
+        model.addAttribute("course", course);
         return "about-course";
     }
     @GetMapping("/edit")

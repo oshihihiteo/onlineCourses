@@ -16,7 +16,7 @@ import java.util.Optional;
 @RequiredArgsConstructor
 public class RestClientImplements implements CoursesRestClient {
     private static final ParameterizedTypeReference<Iterable<Course>>
-            COURSE_TYPE_REFERENCE =
+            COURSES_TYPE_REFERENCE =
             new ParameterizedTypeReference<>() {
             };
 
@@ -28,7 +28,7 @@ public class RestClientImplements implements CoursesRestClient {
                 .get()
                 .uri("/restapi/courses")
                 .retrieve()
-                .body(COURSE_TYPE_REFERENCE);
+                .body(COURSES_TYPE_REFERENCE);
     }
 
     @Override
