@@ -24,10 +24,4 @@ public class Student {
     @ManyToOne()
     @JoinColumn(name = "user_id")
     private User userId;
-
-    @OneToOne(mappedBy = "studentId")
-    private Group group;
-
-    @OneToMany(mappedBy = "studentId")
-    private List<Performance> performance;
 }

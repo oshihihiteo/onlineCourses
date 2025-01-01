@@ -52,10 +52,4 @@ public class User {
     @ManyToOne
     @JoinColumn(name = "role_id")
     private Role roleId;
-
-    @OneToMany(mappedBy = "userId")
-    private List<Student> students;
-
-    @OneToOne(mappedBy = "userId", fetch = FetchType.EAGER)
-    private Teacher teacher;
 }

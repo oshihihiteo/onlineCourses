@@ -23,7 +23,4 @@ public class Group {
     @OneToOne
     @JoinColumn(name = "student_id")
     private Student studentId;
-
-    @OneToMany(mappedBy = "groupId")
-    private List<Lesson> lesson;
 }

@@ -1,9 +1,7 @@
 package org.example.courseswebapplication.controller;
 
 import lombok.RequiredArgsConstructor;
-import org.example.courseswebapplication.client.CourseRestClient;
 import org.example.courseswebapplication.client.CoursesRestClient;
-import org.example.courseswebapplication.client.DisciplineRestClient;
 import org.example.courseswebapplication.entity.Course;
 import org.example.courseswebapplication.entity.CourseDTO;
 import org.example.courseswebapplication.payload.EditCoursePayload;
@@ -12,19 +10,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-import java.util.Map;
-
 @Controller
 @RequiredArgsConstructor
 @RequestMapping("/courses/{id}")
 public class CourseController {
 
-    private final CoursesRestClient coursesRestClient;
-    private final CourseRestClient courseRestClient;
+    private final CoursesRestClient restClient;
     @GetMapping
     public String getCourse(@PathVariable Long id, Model model) {
-        CourseDTO course = this.courseRestClient.findAboutCourses(id);
+        CourseDTO course = this.restClient.findAboutCourses(id);
         model.addAttribute("course", course);
         return "about-course";
     }
@@ -32,7 +26,7 @@ public class CourseController {
     public String editCourseForm(@PathVariable("id") Long id, Model model){
 
         try {
-            Course course = coursesRestClient.findCourseById(id)
+            Course course = restClient.findCourseById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Course not found with id: " + id));
             model.addAttribute("course", course); // Добавляем объект course в модель
             return "edit-course";
@@ -42,7 +36,7 @@ public class CourseController {
     }
     @PostMapping("/edit")
     public String editCourse(@ModelAttribute("course") Course course, EditCoursePayload coursePayload){
-        this.coursesRestClient.editCourse(course.id(),
+        this.restClient.editCourse(course.id(),
                                     coursePayload.name(),
                                     coursePayload.description(),
                                     coursePayload.price(),
@@ -51,7 +45,7 @@ public class CourseController {
         }
     @PostMapping("/delete")
     public String deleteCourse(@ModelAttribute("course") Course course){
-        this.coursesRestClient.deleteCourse(course.id());
+        this.restClient.deleteCourse(course.id());
         return "redirect:/courses";
     }
 }

@@ -20,8 +20,4 @@ public class LessonType {
 
     @Column(name = "name")
     private String name;
-
-    @OneToMany(mappedBy = "lessonTypeId")
-    private List<Lesson> lessonList;
-
 }

@@ -1,5 +1,6 @@
 package org.example.courseswebapplication.configuration;
 
+import jakarta.servlet.http.HttpSession;
 import org.example.courseswebapplication.client.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -10,24 +11,19 @@ import org.springframework.web.client.RestClient;
 public class ClientBeans {
 
     @Bean
-    public RestClientImplements coursesRestClient(
-            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri) {
-        return new RestClientImplements(RestClient.builder()
+    public CoursesRestClientImplements coursesRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new CoursesRestClientImplements(RestClient.builder()
                 .baseUrl(coursesBaseUri)
-                .build());
+                .build(), session);
     }
+
     @Bean
-    public CourseRestClientImplements courseRestClient(
-            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri) {
-        return new CourseRestClientImplements(RestClient.builder()
+    public AuthRestClientImplements authRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new AuthRestClientImplements(RestClient.builder()
                 .baseUrl(coursesBaseUri)
-                .build());
+                .build(), session);
     }
-    @Bean
-    public DisciplineRestClientImplements disciplineRestClient(
-            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri) {
-        return new DisciplineRestClientImplements(RestClient.builder()
-                .baseUrl(coursesBaseUri)
-                .build());
-    }
+
 }

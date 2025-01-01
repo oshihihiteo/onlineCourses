@@ -39,7 +39,4 @@ public class Lesson {
     @ManyToOne
     @JoinColumn(name = "discipline_id")
     private Discipline disciplineId;
-
-    @OneToMany(mappedBy = "lessonId")
-    private List<Performance> performanceList;
 }

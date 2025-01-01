@@ -27,7 +27,4 @@ public class Teacher {
     @OneToOne
     @JoinColumn(name = "user_id")
     private User userId;
-
-    @OneToMany(mappedBy = "teacherId", fetch = FetchType.EAGER)
-    private List<Discipline> disciplineList;
 }

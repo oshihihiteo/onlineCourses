@@ -15,11 +15,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequiredArgsConstructor
 @RequestMapping("/courses")
 public class CoursesController {
-    private final CoursesRestClient coursesRestClient;
+    private final CoursesRestClient restClient;
 
     @GetMapping()
     public String getAllCourses(Model model){
-        model.addAttribute("courses", this.coursesRestClient.findAllCourses());
+        model.addAttribute("courses", this.restClient.findAllCourses());
         return "courses";
     }
     @GetMapping("/create")
@@ -29,7 +29,7 @@ public class CoursesController {
 
     @PostMapping("/create")
     public String createCourse(NewCoursePayload coursePayload){
-        Course course = this.coursesRestClient.createCourse(coursePayload.name(),
+        Course course = this.restClient.createCourse(coursePayload.name(),
                                         coursePayload.description(),
                                         coursePayload.price(),
                                         coursePayload.duration() );

@@ -27,7 +27,4 @@ public class Address {
     private Integer houseNumber;
     @Column(name = "littera")
     private String littera;
-
-    @OneToOne(mappedBy = "addressId", fetch = FetchType.EAGER)
-    private User user;
 }

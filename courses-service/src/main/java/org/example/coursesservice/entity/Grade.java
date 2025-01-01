@@ -19,7 +19,4 @@ public class Grade {
 
     @Column
     private Integer grade;
-
-    @OneToMany(mappedBy = "gradeId")
-    private List<Performance> performanceList;
 }

@@ -19,7 +19,4 @@ public class Role {
 
     @Column(name = "name")
     private String name;
-
-    @OneToMany(mappedBy = "roleId", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
-    private List<User> users;
 }

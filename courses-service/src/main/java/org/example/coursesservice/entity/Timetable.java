@@ -21,7 +21,4 @@ public class Timetable {
 
     @Column(name = "date")
     private LocalDate date; //todo уточнить тип
-
-    @OneToMany(mappedBy = "timetableId")
-    private List<Lesson> lesson;
 }

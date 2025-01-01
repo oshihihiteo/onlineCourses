@@ -18,15 +18,11 @@ public class PassportData {
     private Long id;
 
     @Column(name = "passport_series")
-    private int passportSeries;
+    private String passportSeries;
     @Column(name = "passport_number")
-    private int passportNumber;
+    private String passportNumber;
     @Column(name = "issued_by")
     private String issuedBy;
     @Column(name = "issued_date")
     private Date issuedDate;
-
-    @OneToOne(mappedBy = "passportDataId", fetch = FetchType.EAGER)
-    private User user;
-
 }
