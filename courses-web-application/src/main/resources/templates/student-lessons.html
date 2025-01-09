@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Расписание</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+    </style>
+    <script>
+        function filterByDate() {
+            const inputDate = document.getElementById('filterDate').value;
+            const rows = document.querySelectorAll('#lessonsTable tbody tr');
+            rows.forEach(row => {
+                const lessonDate = row.getAttribute('data-date');
+                if (inputDate === '' || lessonDate === inputDate) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</head>
+<body>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="/profile">Личный кабинет</a>
+                <a class="nav-link" href="/lessons/student">Расписание</a>
+                <a class="nav-link" href="/progress">Успеваемость</a>
+            </nav>
+        </div>
+
+        <!-- Right panel with lessons table -->
+        <div class="col-md-10 right-pane">
+            <h1 class="mb-4">Расписание</h1>
+
+            <!-- Date Filter -->
+            <div class="mb-3">
+                <label for="filterDate" class="form-label">Дата:</label>
+                <input type="date" id="filterDate" class="form-control" oninput="filterByDate()">
+            </div>
+
+            <table id="lessonsTable" class="table table-bordered table-striped">
+                <thead class="table-dark">
+                <tr>
+                    <th>Дисциплина</th>
+                    <th>Тип занятия</th>
+                    <th>Дата</th>
+                    <th>Начало</th>
+                    <th>Окончание</th>
+                    <th>Преподаватель</th>
+                </tr>
+                </thead>
+                <tbody>
+                <!-- Spring Boot will populate the table rows using the "lessons" attribute -->
+                <th:block th:each="lesson : ${lessons}">
+                    <tr th:attr="data-date=${#dates.format(lesson.timetable, 'yyyy-MM-dd')}">
+                        <td th:text="${lesson.disciplineName}"></td>
+                        <td th:text="${lesson.lessonType}"></td>
+                        <td th:text="${#dates.format(lesson.timetable, 'yyyy-MM-dd')}"></td>
+                        <td th:text="${lesson.lessonStartTime}"></td>
+                        <td th:text="${lesson.lessonEndTime}"></td>
+                        <td th:text="${lesson.teacherFullname}"></td>
+                    </tr>
+                </th:block>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

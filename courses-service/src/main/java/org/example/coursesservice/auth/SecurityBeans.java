@@ -24,16 +24,47 @@ public class SecurityBeans {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST,"/login", "/register").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/restapi/courses").hasAnyRole("STUDENT", "ADMIN")
-                        .requestMatchers("/restapi/**").hasRole("ADMIN")
+                        // Разрешаем доступ к логину и регистрации для всех
+                        .requestMatchers(HttpMethod.POST, "/login", "/register").permitAll()
 
+                        // Доступ для ADMIN к операциям редактирования и удаления
+                        .requestMatchers(HttpMethod.POST, "/restapi/courses/create").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/restapi/courses/*/edit").hasRole("ADMIN") // Только для ADMIN
+                        .requestMatchers(HttpMethod.DELETE, "/restapi/courses/*/delete").hasRole("ADMIN") // Только для ADMIN
+
+                        // Доступ для ADMIN к дисциплинам
+                        .requestMatchers(HttpMethod.GET, "/restapi/lesson_types").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/restapi/groups").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/restapi/disciplines/teacher").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/restapi/disciplines/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/restapi/disciplines").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.PATCH, "/restapi/disciplines/*/edit").hasRole("ADMIN") // Только для ADMIN
+                        .requestMatchers(HttpMethod.DELETE, "/restapi/disciplines/*/delete").hasRole("ADMIN") // Только для ADMIN
+
+
+                        .requestMatchers(HttpMethod.GET, "/restapi/lessons/teacher").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/restapi/lessons/{id}").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.POST, "/restapi/lessons").hasRole("TEACHER")
+
+                        .requestMatchers(HttpMethod.GET, "/restapi/lessons/student").hasRole("STUDENT")
+
+
+                        // Доступ для всех авторизованных пользователей к /restapi/courses и /restapi/courses/{id}
+                        .requestMatchers(HttpMethod.GET, "/restapi/courses").authenticated() // Все авторизованные могут смотреть список курсов
+                        .requestMatchers(HttpMethod.GET, "/restapi/courses/*").authenticated() // Все авторизованные могут смотреть отдельный курс
+
+                        // Доступ для всех авторизованных пользователей к профилю
+                        .requestMatchers(HttpMethod.GET, "/restapi/profile").authenticated()
+                        // Все остальные запросы должны быть авторизованы
                         .anyRequest().authenticated()
                 )
+                // Добавление фильтра JWT
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
                 .formLogin(AbstractHttpConfigurer::disable);
+
         return http.build();
     }
+
 
 
     @Bean

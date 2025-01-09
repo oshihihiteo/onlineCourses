@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center">User Registration</h1>
+    <form action="/register" method="post" class="mt-4">
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="patronymic">Patronymic</label>
+            <input type="text" id="patronymic" name="patronymic" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="surname">Surname</label>
+            <input type="text" id="surname" name="surname" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="login">Login</label>
+            <input type="text" id="login" name="login" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="phoneNumber">Phone Number</label>
+            <input type="text" id="phoneNumber" name="phoneNumber" class="form-control">
+        </div>
+
+        <h3 class="mt-4">Passport Data</h3>
+        <div class="form-group">
+            <label for="passportSeries">Passport Series</label>
+            <input type="text" id="passportSeries" name="passportSeries" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="passportNumber">Passport Number</label>
+            <input type="text" id="passportNumber" name="passportNumber" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="issuedBy">Issued By</label>
+            <input type="text" id="issuedBy" name="issuedBy" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="issuedDate">Issued Date</label>
+            <input type="date" id="issuedDate" name="issuedDate" class="form-control">
+        </div>
+
+        <h3 class="mt-4">Address</h3>
+        <div class="form-group">
+            <label for="region">Region</label>
+            <input type="text" id="region" name="region" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="street">Street</label>
+            <input type="text" id="street" name="street" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="houseNumber">House Number</label>
+            <input type="number" id="houseNumber" name="houseNumber" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="littera">Littera</label>
+            <input type="text" id="littera" name="littera" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Register</button>
+    </form>
+</div>
+</body>
+</html>

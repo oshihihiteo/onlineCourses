@@ -40,13 +40,13 @@ CREATE TABLE online_courses.students (
                     id SERIAL PRIMARY KEY,
                     user_id BIGINT NOT NULL,
                     enrollment_date DATE NOT NULL,
-                    FOREIGN KEY (user_id) REFERENCES online_courses.users(id) ON DELETE CASCADE
+                    group_id BIGINT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES online_courses.users(id) ON DELETE CASCADE,
+                    FOREIGN KEY (group_id) REFERENCES online_courses.groups(id) ON DELETE CASCADE
 );
 CREATE TABLE online_courses.groups (
                     id SERIAL PRIMARY KEY,
-                    name VARCHAR(255) NOT NULL,
-                    student_id BIGINT NOT NULL,
-                    FOREIGN KEY (student_id) REFERENCES online_courses.students(id) ON DELETE CASCADE
+                    name VARCHAR(255) NOT NULL
 );
 CREATE TABLE online_courses.courses (
                     id SERIAL PRIMARY KEY,
@@ -102,7 +102,7 @@ CREATE TABLE online_courses.performance (
                     student_id BIGINT NOT NULL,
                     lesson_id BIGINT NOT NULL,
                     grade_id BIGINT NOT NULL,
-                    presence VARCHAR(16) NOT NULL CHECK (presence IN ('Присутствовал(а)', 'Отсутствовал(а)', 'Болел(а)')),
+                    presence VARCHAR(16) NULL CHECK (presence IN ('Присутствовал(а)', 'Отсутствовал(а)', 'Болел(а)')),
                     FOREIGN KEY (student_id) REFERENCES online_courses.students(id) ON DELETE CASCADE,
                     FOREIGN KEY (lesson_id) REFERENCES online_courses.lessons(id) ON DELETE CASCADE,
                     FOREIGN KEY (grade_id) REFERENCES online_courses.grades(id) ON DELETE CASCADE

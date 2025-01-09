@@ -10,6 +10,8 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -30,18 +32,23 @@ public class AuthController {
         );
         SecurityContextHolder.getContext().setAuthentication(authentication);
 
-        // Генерация JWT токена
         String token = jwtService.generateToken(authentication);
+        User user = userService.findByLogin(username).orElseThrow(() -> new UsernameNotFoundException("User not found"));
+        String role = user.getRoleId().getName(); // Получаем роль напрямую из сущности User
 
-        // Возвращаем токен клиенту
-        return ResponseEntity.ok(Map.of("token", token));
+        return ResponseEntity.ok(Map.of("token", token, "role", role));
     }
 
+
     @PostMapping("/register")
-    public ResponseEntity<String> register( @RequestBody UserRegistrationDTO registrationDTO) {
+    public ResponseEntity<?> register( @RequestBody UserRegistrationDTO registrationDTO) {
         try {
             userService.registerUser(registrationDTO);
-            return ResponseEntity.status(HttpStatus.CREATED).body("User registered successfully!");
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(registrationDTO.getLogin(), registrationDTO.getPassword()));
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+            String token = jwtService.generateToken(authentication);
+            return ResponseEntity.ok(Map.of("token", token));
         } catch (RuntimeException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
         }

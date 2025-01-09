@@ -26,4 +26,52 @@ public class ClientBeans {
                 .build(), session);
     }
 
+    @Bean
+    public UserRestClientImplements userRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new UserRestClientImplements(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public DisciplinesRestClientImplements disciplinesRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new DisciplinesRestClientImplements(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public DisciplineRestClientImplements disciplineRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new DisciplineRestClientImplements(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public TeachersRestClientImplements teachersRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new TeachersRestClientImplements(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public LessonsRestClientImplements lessonsRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new LessonsRestClientImplements(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public LessonTypeRestClient lessonsTypeRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new LessonTypeRestClient(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
 }

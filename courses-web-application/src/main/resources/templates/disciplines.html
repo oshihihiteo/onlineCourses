@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список дисциплин</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100vh;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <!-- Left panel with navigation -->
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link" href="/profile">Личный кабинет</a>
+                <a class="nav-link" href="/courses">Курсы</a>
+                <a class="nav-link active" href="/disciplines">Дисциплины</a>
+            </nav>
+        </div>
+
+        <!-- Right panel with course list -->
+        <div class="col-md-10 right-pane">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="h4">Список дисциплин</h1>
+                <a href="disciplines/create" class="btn btn-primary">Создать дисциплину</a>
+            </div>
+            <table class="table table-striped table-bordered">
+                <thead class="thead-dark">
+                <tr>
+                    <th scope="col">№</th>
+                    <th scope="col">Название</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr data-th-each="discipline : ${disciplines}">
+                    <th scope="row" data-th-text="${discipline.id}"></th>
+                    <td>
+                        <a data-th-href="@{/disciplines/{id}(id=${discipline.id})}"
+                           data-th-text="${discipline.name}"></a>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

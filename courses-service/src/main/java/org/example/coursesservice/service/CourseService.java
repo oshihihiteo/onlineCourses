@@ -11,7 +11,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -43,10 +42,12 @@ public class CourseService implements CourseServiceInterface {
             this.courseRepository.save(course);
         }, () -> {throw new NoSuchElementException();});
     }
+    @Override
     public void deleteCourse(Long id) {
         this.courseRepository.deleteById(id);
     }
 
+    @Override
     public CourseDTO findAboutCourse(Long id) {
         List<Object[]> results = courseRepository.findAboutCourse(id);
         if (results.isEmpty()) {

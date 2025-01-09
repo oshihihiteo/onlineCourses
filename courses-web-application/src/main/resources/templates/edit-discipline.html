@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить дисциплину</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<h1>Изменить дисциплину</h1>
+<div class="container">
+    <form method="post" data-th-action="@{/disciplines/{id}/edit(id=${discipline.id})}" novalidate>
+        <div class="form-group">
+            <label for="disciplineName">Название</label>
+            <input type="text" id="disciplineName" name="name" class="form-control" data-th-value="${discipline.name()}" required>
+            <div class="invalid-feedback">Укажите название дисциплины</div>
+        </div>
+
+        <div class="form-group">
+            <label for="studyHours">Количестов часов</label>
+            <input type="number" id="studyHours" name="studyHours" class="form-control" data-th-value="${discipline.studyHours()}" min="0" required>
+            <div class="invalid-feedback">Укажите количестов часов</div>
+        </div>
+        <div class="form-group">
+            <label for="teacherId">Преподаватель</label>
+            <select class="form-control" id="teacherId" name="teacherId">
+                <option th:each="teacher : ${teachers}"
+                        th:value="${teacher.id()}"
+                        th:text="${teacher.fullName()}">Преподаватель
+                </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="courseId">Курс</label>
+            <select class="form-control" id="courseId" name="courseId">
+                <option th:each="course : ${courses}"
+                        th:value="${course.id()}"
+                        th:text="${course.name()}">Курс</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Изменить дисциплину</button>
+    </form>
+</div>
+</body>
+</html>

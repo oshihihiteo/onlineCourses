@@ -1,6 +1,7 @@
 package org.example.coursesservice.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.coursesservice.DTO.UserProfileDTO;
 import org.example.coursesservice.DTO.UserRegistrationDTO;
 import org.example.coursesservice.entity.Address;
 import org.example.coursesservice.entity.Role;
@@ -85,5 +86,29 @@ public class UserService implements UserServiceInterface, UserDetailsService {
     public Optional<User> findByLogin(String login) {
         return userRepository.findByLogin(login);
     }
+
+    public UserProfileDTO getUserProfile(User user) {
+        Address address = user.getAddressId();
+        PassportData passportData = user.getPassportDataId();
+
+        return new UserProfileDTO(
+                user.getName(),
+                user.getPatronymic(),
+                user.getSurname(),
+                user.getLogin(),
+                user.getEmail(),
+                user.getPhoneNumber(),
+                passportData.getPassportSeries(),
+                passportData.getPassportNumber(),
+                passportData.getIssuedBy(),
+                passportData.getIssuedDate(),
+                address.getRegion(),
+                address.getCity(),
+                address.getStreet(),
+                address.getHouseNumber(),
+                address.getLittera()
+        );
+    }
+
 }
 

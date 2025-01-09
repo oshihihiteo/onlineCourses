@@ -2,33 +2,50 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Редактирование курса </title>
+    <title>Редактирование курса</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
 </head>
 <body>
-<form method="post" data-th-action="@{/courses/{id}/edit(id=${course.id})}">
-    <label>
-        Название:<br>
-        <input type="text" name="name" data-th-value="${course.name}">
-    </label><br>
-    <label>
-        Описание:<br>
-        <textarea name="description" data-th-text="${course.description}"></textarea>
-    </label><br>
-    <label>
-        Цена:<br>
-        <input type="number" name="price" data-th-value="${course.price}" step="0.01">
-    </label><br>
-    <label>
-        Длительность (дней):<br>
-        <input type="number" name="duration" data-th-value="${course.duration}">
-    </label><br>
-    <button type="submit">Записать</button>
+<div class="container">
+    <h1>Редактирование курса</h1>
 
-</form>
+    <form method="post" data-th-action="@{/courses/{id}/edit(id=${course.id})}" novalidate>
+        <div class="form-group">
+            <label for="courseName">Название:</label>
+            <input type="text" id="courseName" name="name" class="form-control" data-th-value="${course.name}" required>
+        </div>
 
-<form method="post" data-th-action="@{/courses/{id}/delete(id=${course.id})}">
-    <button type="submit">Удалить</button>
-</form>
+        <div class="form-group">
+            <label for="courseDescription">Описание:</label>
+            <textarea id="courseDescription" name="description" class="form-control" data-th-text="${course.description}" required></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="coursePrice">Цена:</label>
+            <input type="number" id="coursePrice" name="price" class="form-control" data-th-value="${course.price}" step="0.01" min="0" required>
+            <div class="invalid-feedback">Цена должна быть положительным числом.</div>
+        </div>
+
+        <div class="form-group">
+            <label for="courseDuration">Длительность (месяцев):</label>
+            <input type="number" id="courseDuration" name="duration" class="form-control" data-th-value="${course.duration}" min="1" required>
+            <div class="invalid-feedback">Продолжительность должна быть положительным целым числом.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    </form>
+</div>
 
 </body>
 </html>

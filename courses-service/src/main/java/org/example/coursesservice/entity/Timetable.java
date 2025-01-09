@@ -5,8 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDate;
-import java.util.List;
+import java.sql.Date;
 
 @Data
 @AllArgsConstructor
@@ -20,5 +19,5 @@ public class Timetable {
     private Long id;
 
     @Column(name = "date")
-    private LocalDate date; //todo уточнить тип
+    private Date date; //todo уточнить тип
 }

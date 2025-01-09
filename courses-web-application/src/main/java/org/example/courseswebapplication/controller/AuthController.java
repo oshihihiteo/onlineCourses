@@ -28,7 +28,7 @@ public class AuthController {
             UserToken token = userRestClient.authenticate(username, password);
             session.setAttribute("token", token.getToken());
             session.setAttribute("role", token.getRole());
-            return "redirect:/";
+            return "redirect:/profile";
         } catch (Exception e) {
             model.addAttribute("error", "Invalid username or password");
             return "user/login";

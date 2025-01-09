@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация о дисциплине</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <!-- Left panel with links -->
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="/disciplines">К списку дисциплин</a>
+                <a class="nav-link" th:href="@{/disciplines/{id}/edit(id=${discipline.id})}">Изменить</a>
+                <form th:action="@{/disciplines/{id}/delete(id=${discipline.id})}" method="post">
+                    <button type="submit" class="nav-link btn btn-link">Удалить</button>
+                </form>
+            </nav>
+        </div>
+
+        <!-- Right panel with discipline information -->
+        <div class="col-md-10 right-pane">
+            <h1 class="text-center mb-4" th:text="${discipline.name}">Название дисциплины</h1>
+
+            <p><strong>Количество часов:</strong> <span th:text="${discipline.studyHours}"></span></p>
+            <p><strong>Название курса:</strong> <span th:text="${discipline.courseName}"></span></p>
+
+            <h2>Преподаватель:</h2>
+            <ul>
+                <li><strong>Фамилия:</strong> <span th:text="${discipline.teacherSurname}"></span></li>
+                <li><strong>Имя:</strong> <span th:text="${discipline.teacherName}"></span></li>
+                <li><strong>Отчество:</strong> <span th:text="${discipline.teacherPatronymic}"></span></li>
+                <li><strong>Квалификация:</strong> <span th:text="${discipline.teacherQualification}"></span></li>
+                <li><strong>Специализация:</strong> <span th:text="${discipline.teacherSpecialization}"></span></li>
+                <li><strong>Стаж:</strong> <span th:text="${discipline.teacherStage}"></span> лет</li>
+            </ul>
+        </div>
+    </div>
+</div>
+</body>
+</html>

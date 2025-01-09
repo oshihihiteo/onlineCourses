@@ -19,8 +19,4 @@ public class Group {
 
     @Column(name = "name")
     private String name;
-
-    @OneToOne
-    @JoinColumn(name = "student_id")
-    private Student studentId;
 }

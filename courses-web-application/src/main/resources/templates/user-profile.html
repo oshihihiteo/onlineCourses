@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <!-- Left panel with links -->
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="/profile">Личный кабинет</a>
+                <a class="nav-link" th:if="${role == 'ADMIN' || role == 'STUDENT'}" href="/courses">Курсы</a>
+                <a class="nav-link" th:if="${role == 'ADMIN'}" href="/disciplines">Дисциплины</a>
+                <a class="nav-link" th:if="${role == 'TEACHER'}" href="/lessons/teacher">Занятия</a>
+                <a class="nav-link" th:if="${role == 'STUDENT'}" href="/lessons/student">Расписание</a>
+                <a class="nav-link" th:if="${role == 'STUDENT'}" href="/progress">Успеваемость</a>
+            </nav>
+        </div>
+
+        <!-- Right panel with user profile information -->
+        <div class="col-md-10 right-pane">
+            <h1 class="text-left mb-4">Личный кабинет</h1>
+            <div class="row">
+                <!-- Placeholder for photo -->
+                <div class="col-md-4 d-flex align-items-center justify-content-center border">
+                    <div class="photo-placeholder" style="width: 150px; height: 150px; background-color: #f0f0f0; border: 1px solid #ccc;">
+                        <!-- Empty block for photo -->
+                    </div>
+                </div>
+
+                <!-- User information -->
+                <div class="col-md-8">
+                    <h3 th:text="${user.surname} + ' ' + ${user.name} + ' ' + ${user.patronymic}"></h3>
+                    <p><strong>Почта:</strong> <span th:text="${user.email}"></span></p>
+                    <p><strong>Номер телефона:</strong> <span th:text="${user.phoneNumber}"></span></p>
+                    <p><strong>Паспортные данные:</strong> <span th:text="${user.passportSeries} + ' ' + ${user.passportNumber}"></span></p>
+                    <p th:text="${user.issuedBy}" style="margin-left: 20px;"></p>
+                    <p style="margin-left: 20px;" th:text="${user.issuedDate}"></p>
+                    <p><strong>Адрес:</strong> <span th:text="${user.region} + ', г.' + ${user.city} + ', ул.' + ${user.street} + ', д.' + ${user.houseNumber} + (user.littera != null ? ${user.littera} : '')"></span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

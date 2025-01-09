@@ -19,7 +19,7 @@ public class Lesson {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "stert_time")
+    @Column(name = "start_time")
     private Time startTime; //todo уточнить тип
     @Column(name = "end_time")
     private Time endTime; //todo тут тоже

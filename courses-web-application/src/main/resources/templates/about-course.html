@@ -1,19 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
     <title>Информация о курсе</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+    </style>
 </head>
 <body>
-<h1 th:text="${course.name}">Название</h1>
-<p><strong>Описание:</strong> <span th:text="${course.description}"></span></p>
-<p><strong>Цена:</strong> <span th:text="${course.price}"></span></p>
-<p><strong>Продолжительность:</strong> <span th:text="${course.duration}"></span> часов</p>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <!-- Left panel with links -->
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="/courses">К списку курсов</a>
+                <a class="nav-link" th:if="${role == 'ADMIN'}" th:href="@{/courses/{id}/edit(id=${course.id})}">Изменить</a>
+                <form th:if="${role == 'ADMIN'}" th:action="@{/courses/{id}/delete(id=${course.id})}" method="post">
+                    <button type="submit" class="nav-link btn btn-link">Удалить</button>
+                </form>
 
-<h2>Дисциплины:</h2>
-<ul>
-    <li th:each="discipline : ${course.disciplines}" th:text="${discipline}">Дисциплина</li>
-</ul>
+
+
+
+            </nav>
+        </div>
+
+        <!-- Right panel with course information -->
+        <div class="col-md-10 right-pane">
+            <h1 class="text-center mb-4" th:text="${course.name}">Название</h1>
+            <p><strong>Описание:</strong> <span th:text="${course.description}"></span></p>
+            <p><strong>Цена:</strong> <span th:text="${course.price}"></span></p>
+            <p><strong>Продолжительность:</strong> <span th:text="${course.duration}"></span> месяцев</p>
+
+            <h2>Дисциплины:</h2>
+            <ul>
+                <li th:each="discipline : ${course.disciplines}" th:text="${discipline}">Дисциплина</li>
+            </ul>
+        </div>
+    </div>
+</div>
 </body>
 </html>
-

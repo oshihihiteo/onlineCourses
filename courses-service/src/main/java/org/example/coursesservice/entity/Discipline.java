@@ -22,11 +22,11 @@ public class Discipline {
     @Column(name = "study_hours")
     private Integer studyHours;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "course_id")
     private Course courseId;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "teacher_id")
     private Teacher teacherId;
 }

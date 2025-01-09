@@ -1,5 +1,6 @@
 package org.example.courseswebapplication.controller;
 
+import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.entity.Course;
@@ -22,9 +23,14 @@ public class CourseController {
         model.addAttribute("course", course);
         return "about-course";
     }
+
+
     @GetMapping("/edit")
     public String editCourseForm(@PathVariable("id") Long id, Model model){
-
+        String userRole = (String) model.getAttribute("role");
+        if (userRole == null || !userRole.equals("ADMIN")) {
+            return "redirect:/courses";
+        }
         try {
             Course course = restClient.findCourseById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Course not found with id: " + id));

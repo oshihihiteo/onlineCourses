@@ -21,6 +21,10 @@ public class Student {
     @Column(name = "enrollment_date")
     private Date enrollmentDate;
 
+    @OneToOne
+    @JoinColumn(name = "group_id")
+    private Group groupId;
+
     @ManyToOne()
     @JoinColumn(name = "user_id")
     private User userId;
