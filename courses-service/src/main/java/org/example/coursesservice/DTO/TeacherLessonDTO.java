@@ -11,19 +11,12 @@ import java.sql.Date;
     @AllArgsConstructor
     @NoArgsConstructor
     public class TeacherLessonDTO {
-        private Long courseId;
         private String courseName;
-        private Long disciplineId;
         private String disciplineName;
-        private Long lessonTypeId;
         private String lessonTypeName;
-        private Long timetableId;
+        private Long lessonId;
         private Date timetableDate;
         private Time lessonStartTime;
         private Time lessonEndTime;
-        private Long teacherId;
-        private Long userId;
-        private Long groupId;
         private String groupName;
-        private Long lessonId;
     }

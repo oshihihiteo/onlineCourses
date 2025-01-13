@@ -3,8 +3,7 @@ package org.example.courseswebapplication.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.client.DisciplinesRestClient;
-import org.example.courseswebapplication.client.TeachersRestClient;
-import org.example.courseswebapplication.client.TeachersRestClientImplements;
+import org.example.courseswebapplication.client.UserRestClient;
 import org.example.courseswebapplication.entity.*;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,7 +19,7 @@ import java.util.List;
 @RequestMapping("/disciplines")
 public class DisciplinesController {
     private final DisciplinesRestClient disciplinesRestClient;
-    private final TeachersRestClient teachersRestClient;
+    private final UserRestClient userRestClient;
     private final CoursesRestClient coursesRestClient;
 
     @GetMapping
@@ -31,7 +30,7 @@ public class DisciplinesController {
 
     @GetMapping("/create")
     public String createDisciplineForm(Model model) {
-        List<TeachersDTO> teachers = teachersRestClient.getAllTeachers();
+        List<TeacherDTO> teachers = userRestClient.getAllTeachers();
         Iterable<Course> courses = coursesRestClient.findAllCourses();
 
         model.addAttribute("teachers", teachers);
@@ -40,10 +39,10 @@ public class DisciplinesController {
     }
 
     @PostMapping("/create")
-    public String createDiscipline(@ModelAttribute CreateDisciplineDTO dto) {
-        CreateDisciplineDTO discipline = this.disciplinesRestClient.createDiscipline(dto.name(),
+    public String createDiscipline(@ModelAttribute CreateOrEditDisciplineDTO dto) {
+        this.disciplinesRestClient.createDiscipline(dto.name(),
                 dto.studyHours(),
-                dto.teacherId(),
+                dto.userId(),
                 dto.courseId());
         return "redirect:/disciplines";
     }

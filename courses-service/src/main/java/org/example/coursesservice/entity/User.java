@@ -43,13 +43,13 @@ public class User {
 
     @OneToOne
     @JoinColumn(name = "address_id")
-    private Address addressId;
+    private Address address;
 
     @OneToOne
     @JoinColumn(name = "passport_data_id")
-    private PassportData passportDataId;
+    private PassportData passportData;
 
     @ManyToOne
     @JoinColumn(name = "role_id")
-    private Role roleId;
+    private Role role;
 }

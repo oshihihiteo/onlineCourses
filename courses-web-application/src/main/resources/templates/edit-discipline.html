@@ -8,7 +8,7 @@
 <body>
 <h1>Изменить дисциплину</h1>
 <div class="container">
-    <form method="post" data-th-action="@{/disciplines/{id}/edit(id=${discipline.id})}" novalidate>
+    <form method="post" data-th-action="@{/disciplines/{id}/edit(id=${id})}" novalidate>
         <div class="form-group">
             <label for="disciplineName">Название</label>
             <input type="text" id="disciplineName" name="name" class="form-control" data-th-value="${discipline.name()}" required>
@@ -21,8 +21,8 @@
             <div class="invalid-feedback">Укажите количестов часов</div>
         </div>
         <div class="form-group">
-            <label for="teacherId">Преподаватель</label>
-            <select class="form-control" id="teacherId" name="teacherId">
+            <label for="userId">Преподаватель</label>
+            <select class="form-control" id="userId" name="userId">
                 <option th:each="teacher : ${teachers}"
                         th:value="${teacher.id()}"
                         th:text="${teacher.fullName()}">Преподаватель

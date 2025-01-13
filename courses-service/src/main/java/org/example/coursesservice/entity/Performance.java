@@ -8,25 +8,26 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-@Entity(name = "performance")
+@Entity(name = "performances")
 @Table(name = "performances")
 public class Performance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
-    @Column(name = "presence")
-    private String presence;
 
     @ManyToOne
     @JoinColumn(name = "grade_id")
-    private Grade gradeId;
+    private Grade grade;
 
     @ManyToOne
-    @JoinColumn(name = "student_id")
-    private Student studentId;
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @ManyToOne
     @JoinColumn(name = "lesson_id")
-    private Lesson lessonId;
+    private Lesson lesson;
+
+    @ManyToOne
+    @JoinColumn(name = "presence_id")
+    private Presence presence;
 }

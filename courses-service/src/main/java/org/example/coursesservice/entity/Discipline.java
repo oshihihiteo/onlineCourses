@@ -24,9 +24,9 @@ public class Discipline {
 
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "course_id")
-    private Course courseId;
+    private Course course;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "teacher_id")
-    private Teacher teacherId;
+    @JoinColumn(name = "user_id")
+    private User user;
 }

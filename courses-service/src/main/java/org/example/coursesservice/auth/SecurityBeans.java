@@ -31,6 +31,7 @@ public class SecurityBeans {
                         .requestMatchers(HttpMethod.POST, "/restapi/courses/create").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/restapi/courses/*/edit").hasRole("ADMIN") // Только для ADMIN
                         .requestMatchers(HttpMethod.DELETE, "/restapi/courses/*/delete").hasRole("ADMIN") // Только для ADMIN
+                        .requestMatchers(HttpMethod.POST, "/restapi/courses/*/request").hasRole("STUDENT")
 
                         // Доступ для ADMIN к дисциплинам
                         .requestMatchers(HttpMethod.GET, "/restapi/lesson_types").hasRole("TEACHER")
@@ -39,14 +40,14 @@ public class SecurityBeans {
                         .requestMatchers(HttpMethod.GET, "/restapi/disciplines/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/restapi/disciplines").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.PATCH, "/restapi/disciplines/*/edit").hasRole("ADMIN") // Только для ADMIN
-                        .requestMatchers(HttpMethod.DELETE, "/restapi/disciplines/*/delete").hasRole("ADMIN") // Только для ADMIN
+                        .requestMatchers(HttpMethod.DELETE, "/restapi/disciplines/*/delete").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.POST, "/restapi/groups").hasRole("ADMIN")
 
-
+                        .requestMatchers(HttpMethod.POST, "/restapi/lessons").hasRole("TEACHER")
+                        .requestMatchers(HttpMethod.GET, "/restapi/lessons/student").hasRole("STUDENT")
                         .requestMatchers(HttpMethod.GET, "/restapi/lessons/teacher").hasRole("TEACHER")
                         .requestMatchers(HttpMethod.GET, "/restapi/lessons/{id}").hasRole("TEACHER")
-                        .requestMatchers(HttpMethod.POST, "/restapi/lessons").hasRole("TEACHER")
-
-                        .requestMatchers(HttpMethod.GET, "/restapi/lessons/student").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.GET, "/restapi/performances/{id}").hasRole("TEACHER")
 
 
                         // Доступ для всех авторизованных пользователей к /restapi/courses и /restapi/courses/{id}
@@ -54,7 +55,10 @@ public class SecurityBeans {
                         .requestMatchers(HttpMethod.GET, "/restapi/courses/*").authenticated() // Все авторизованные могут смотреть отдельный курс
 
                         // Доступ для всех авторизованных пользователей к профилю
-                        .requestMatchers(HttpMethod.GET, "/restapi/profile").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/profile").authenticated()
+                        .requestMatchers(HttpMethod.PATCH, "/profile").authenticated()
+                        .requestMatchers(HttpMethod.DELETE, "/profile").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/alldata").authenticated()
                         // Все остальные запросы должны быть авторизованы
                         .anyRequest().authenticated()
                 )

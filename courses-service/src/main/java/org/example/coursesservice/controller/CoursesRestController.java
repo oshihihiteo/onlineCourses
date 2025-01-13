@@ -1,15 +1,15 @@
 package org.example.coursesservice.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.coursesservice.DTO.CreateOrEditCourseDTO;
 import org.example.coursesservice.entity.Course;
-import org.example.coursesservice.payload.NewCoursePayload;
 import org.example.coursesservice.service.CourseService;
-import org.springframework.http.MediaType;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.util.UriComponentsBuilder;
 
-import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -24,15 +24,12 @@ public class CoursesRestController {
     }
 
     @PostMapping()
-    public ResponseEntity<Course> createCourse(@RequestBody NewCoursePayload coursePayload,
+    public ResponseEntity<?> createCourse(@RequestBody CreateOrEditCourseDTO coursePayload,
                                                UriComponentsBuilder uriComponentsBuilder){
-        Course course = this.courseService.createCourse(coursePayload.name(),
-                coursePayload.description(),
-                coursePayload.price(),
-                coursePayload.duration() );
-        return ResponseEntity.created(uriComponentsBuilder
-                .replacePath("restapi/courses/{id}")
-                        .build(Map.of("id", course.getId())))
-                .body(course);
+        Course course = this.courseService.createCourse(coursePayload.getName(),
+                coursePayload.getDescription(),
+                coursePayload.getPrice(),
+                coursePayload.getDuration() );
+        return ResponseEntity.status(HttpStatus.CREATED).body(course);
     }
 }

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Discipline Performances</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        .left-pane {
+            height: 100%;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .right-pane {
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<div class="container-fluid mt-5">
+    <div class="row">
+        <!-- Left panel with navigation menu -->
+        <div class="col-md-2 left-pane">
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="/profile">Личный кабинет</a>
+                <a class="nav-link" th:if="${role == 'ADMIN' || role == 'STUDENT'}" href="/courses">Курсы</a>
+                <a class="nav-link" th:if="${role == 'ADMIN'}" href="/disciplines">Дисциплины</a>
+                <a class="nav-link" th:if="${role == 'TEACHER'}" href="/lessons/teacher">Занятия</a>
+                <a class="nav-link" th:if="${role == 'STUDENT'}" href="/lessons/student">Расписание</a>
+                <a class="nav-link" th:if="${role == 'TEACHER'}" href="/performances/discipline">Успеваемости</a>
+            </nav>
+        </div>
+
+        <!-- Right panel with discipline performances -->
+        <div class="col-md-10 right-pane">
+            <h1 class="text-center">Discipline Performances</h1>
+            <table>
+                <thead>
+                <tr>
+                    <th>Group Name</th>
+                    <th>User Full Name</th>
+                    <th>Average Grade</th>
+                    <th>Skips</th>
+                    <th>Skips by Reason</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="performance : ${performances}">
+                    <td th:text="${performance.groupName}">Group Name</td>
+                    <td th:text="${performance.userFullName}">User Full Name</td>
+                    <td th:text="${performance.avgGrade}">Average Grade</td>
+                    <td th:text="${performance.skips}">Skips</td>
+                    <td th:text="${performance.skipsByReason}">Skips by Reason</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

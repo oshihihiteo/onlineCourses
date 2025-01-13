@@ -18,14 +18,11 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "enrollment_date")
-    private Date enrollmentDate;
-
     @OneToOne
     @JoinColumn(name = "group_id")
-    private Group groupId;
+    private Group group;
 
     @ManyToOne()
     @JoinColumn(name = "user_id")
-    private User userId;
+    private User user;
 }

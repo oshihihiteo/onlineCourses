@@ -28,8 +28,8 @@ public class LessonsRestController {
 
     @GetMapping("/teacher")
     public ResponseEntity<?> getLessonsByTeacher() {
-        String username = SecurityContextHolder.getContext().getAuthentication().getName();
-        Optional<User> userOptional = userService.findByLogin(username);
+        String login = SecurityContextHolder.getContext().getAuthentication().getName();
+        Optional<User> userOptional = userService.findByLogin(login);
 
         if (userOptional.isPresent()) {
             User user = userOptional.get();

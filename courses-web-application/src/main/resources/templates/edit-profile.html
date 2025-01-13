@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="text-center">Редактирование профиля</h1>
+    <form action="/profile/edit" method="post" class="mt-4">
+        <div class="form-group">
+            <label for="name">Имя</label>
+            <input type="text" id="name" name="name" class="form-control" data-th-value="${user.name()}" required>
+        </div>
+        <div class="form-group">
+            <label for="patronymic">Отчечтво</label>
+            <input type="text" id="patronymic" name="patronymic" class="form-control" data-th-value="${user.patronymic()}">
+        </div>
+        <div class="form-group">
+            <label for="surname">Фамилия</label>
+            <input type="text" id="surname" name="surname" class="form-control" data-th-value="${user.surname()}" required>
+        </div>
+        <div class="form-group">
+            <label for="login">Логин</label>
+            <input type="text" id="login" name="login" class="form-control" data-th-value="${user.login()}" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" class="form-control" data-th-value="${user.email()}" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="phoneNumber">Номер телефона</label>
+            <input type="text" id="phoneNumber" name="phoneNumber" class="form-control" data-th-value="${user.phoneNumber()}">
+        </div>
+
+        <h3 class="mt-4">Паспортные данные</h3>
+        <div class="form-group">
+            <label for="passportSeries">Серия</label>
+            <input type="text" id="passportSeries" name="passportSeries" class="form-control" data-th-value="${user.passportSeries()}">
+        </div>
+        <div class="form-group">
+            <label for="passportNumber">Номер</label>
+            <input type="text" id="passportNumber" name="passportNumber" class="form-control" data-th-value="${user.passportNumber()}">
+        </div>
+        <div class="form-group">
+            <label for="issuedBy">Кем выдан</label>
+            <input type="text" id="issuedBy" name="issuedBy" class="form-control" data-th-value="${user.issuedBy()}">
+        </div>
+        <div class="form-group">
+            <label for="issuedDate">Дата выдачи</label>
+            <input type="date" id="issuedDate" name="issuedDate" class="form-control" data-th-value="${user.issuedDate()}">
+        </div>
+
+        <h3 class="mt-4">Адрес</h3>
+        <div class="form-group">
+            <label for="region">Регион</label>
+            <input type="text" id="region" name="region" class="form-control" data-th-value="${user.region()}">
+        </div>
+        <div class="form-group">
+            <label for="city">Город</label>
+            <input type="text" id="city" name="city" class="form-control" data-th-value="${user.city()}">
+        </div>
+        <div class="form-group">
+            <label for="street">Улица</label>
+            <input type="text" id="street" name="street" class="form-control" data-th-value="${user.street()}">
+        </div>
+        <div class="form-group">
+            <label for="houseNumber">Номер дома</label>
+            <input type="number" id="houseNumber" name="houseNumber" class="form-control" data-th-value="${user.houseNumber()}">
+        </div>
+        <div class="form-group">
+            <label for="littera">Литтера</label>
+            <input type="text" id="littera" name="littera" class="form-control" data-th-value="${user.littera()}">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Изменить</button>
+    </form>
+</div>
+</body>
+</html>

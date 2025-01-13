@@ -21,8 +21,8 @@
             <div class="invalid-feedback">Укажите количестов часов</div>
         </div>
         <div class="form-group">
-            <label for="teacherId">Преподаватель</label>
-            <select class="form-control" id="teacherId" name="teacherId">
+            <label for="userId">Преподаватель</label>
+            <select class="form-control" id="userId" name="userId">
                 <option th:each="teacher : ${teachers}"
                         th:value="${teacher.id}"
                         th:text="${teacher.fullName}">Преподаватель</option>

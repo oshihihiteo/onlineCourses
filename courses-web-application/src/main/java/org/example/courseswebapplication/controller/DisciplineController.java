@@ -3,9 +3,8 @@ package org.example.courseswebapplication.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.client.DisciplineRestClient;
-import org.example.courseswebapplication.client.TeachersRestClient;
+import org.example.courseswebapplication.client.UserRestClient;
 import org.example.courseswebapplication.entity.*;
-import org.example.courseswebapplication.payload.EditCoursePayload;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -18,43 +17,41 @@ import java.util.List;
 public class DisciplineController {
 
     private final DisciplineRestClient disciplineRestClient;
-    private final TeachersRestClient teachersRestClient;
+    private final UserRestClient userRestClient;
     private final CoursesRestClient coursesRestClient;
 
     @GetMapping
-    public String getDiscipline(@PathVariable Long id, Model model) {
-        DisciplineDTO discipline = this.disciplineRestClient.findAboutDiscipline(id);
+    public String getDiscipline(@PathVariable("id") Long id, Model model) {
+        DisciplineDataDTO discipline = this.disciplineRestClient.findAboutDiscipline(id);
+        model.addAttribute("id", id);
         model.addAttribute("discipline", discipline);
         return "about-discipline";
     }
 
     @GetMapping("/edit")
     public String editDisciplineForm(@PathVariable("id") Long id, Model model){
-        try {
-            List<TeachersDTO> teachers = teachersRestClient.getAllTeachers();
+            List<TeacherDTO> teachers = userRestClient.getAllTeachers();
             Iterable<Course> courses = coursesRestClient.findAllCourses();
-            DisciplineDTO discipline = disciplineRestClient.findDisciplineById(id)
+            DisciplineDataDTO discipline = disciplineRestClient.findDisciplineById(id)
                     .orElseThrow(() -> new IllegalArgumentException("Discipline not found with id: " + id));
+            model.addAttribute("id", id);
             model.addAttribute("discipline", discipline);
             model.addAttribute("teachers", teachers);
             model.addAttribute("courses", courses);
             return "edit-discipline";
-        } catch (IllegalArgumentException ex) {
-            return "course-not-exist"; //todo убрать
-        }
     }
     @PostMapping("/edit")
-    public String editCourse(@ModelAttribute("discipline") DisciplineDTO discipline, CreateDisciplineDTO dto){
-        this.disciplineRestClient.editDiscipline(discipline.id(),
+    public String editCourse(@PathVariable("id") Long id, @ModelAttribute CreateOrEditDisciplineDTO dto){
+        this.disciplineRestClient.editDiscipline(id,
                 dto.name(),
                 dto.studyHours(),
-                dto.teacherId(),
+                dto.userId(),
                 dto.courseId());
-        return "redirect:/disciplines/" + discipline.id();
+        return "redirect:/disciplines/" + id;
     }
     @PostMapping("/delete")
-    public String deleteCourse(@ModelAttribute("discipline") Discipline discipline){
-        this.disciplineRestClient.deleteDiscipline(discipline.id());
+    public String deleteCourse(@PathVariable Long id){
+        this.disciplineRestClient.deleteDiscipline(id);
         return "redirect:/disciplines";
     }
 }

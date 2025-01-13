@@ -11,57 +11,48 @@ import org.springframework.web.client.RestClient;
 public class ClientBeans {
 
     @Bean
-    public CoursesRestClientImplements coursesRestClient(
+    public CoursesRestClient coursesRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new CoursesRestClientImplements(RestClient.builder()
+        return new CoursesRestClient(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+    @Bean
+    public GroupRestClient groupRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new GroupRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }
 
     @Bean
-    public AuthRestClientImplements authRestClient(
+    public UserRestClient userRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new AuthRestClientImplements(RestClient.builder()
+        return new UserRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }
 
     @Bean
-    public UserRestClientImplements userRestClient(
+    public DisciplinesRestClient disciplinesRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new UserRestClientImplements(RestClient.builder()
+        return new DisciplinesRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }
 
     @Bean
-    public DisciplinesRestClientImplements disciplinesRestClient(
+    public DisciplineRestClient disciplineRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new DisciplinesRestClientImplements(RestClient.builder()
+        return new DisciplineRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }
 
     @Bean
-    public DisciplineRestClientImplements disciplineRestClient(
+    public LessonsRestClient lessonsRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new DisciplineRestClientImplements(RestClient.builder()
-                .baseUrl(coursesBaseUri)
-                .build(), session);
-    }
-
-    @Bean
-    public TeachersRestClientImplements teachersRestClient(
-            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new TeachersRestClientImplements(RestClient.builder()
-                .baseUrl(coursesBaseUri)
-                .build(), session);
-    }
-
-    @Bean
-    public LessonsRestClientImplements lessonsRestClient(
-            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
-        return new LessonsRestClientImplements(RestClient.builder()
+        return new LessonsRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }
@@ -70,6 +61,14 @@ public class ClientBeans {
     public LessonTypeRestClient lessonsTypeRestClient(
             @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
         return new LessonTypeRestClient(RestClient.builder()
+                .baseUrl(coursesBaseUri)
+                .build(), session);
+    }
+
+    @Bean
+    public PerformancesRestClient performancesRestClient(
+            @Value("${courses.uri:http://localhost:8081}") String coursesBaseUri, HttpSession session) {
+        return new PerformancesRestClient(RestClient.builder()
                 .baseUrl(coursesBaseUri)
                 .build(), session);
     }

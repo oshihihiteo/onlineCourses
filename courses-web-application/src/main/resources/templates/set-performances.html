@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Оценки и посещаемость</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+  <h1>Оценки и посещаемость урока</h1>
+  <form th:action="@{/lessons/{id}/grades(id=${lessonId})}" method="post">
+    <table id="gradesTable" class="table table-bordered table-striped">
+      <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>ФИО студента</th>
+        <th>Присутствие</th>
+        <th>Оценка</th>
+      </tr>
+      </thead>
+      <tbody>
+      <!-- Перебор списка студентов -->
+      <th:block th:each="performance, iterStat : ${performances}">
+        <tr>
+          <!-- Номер -->
+          <td th:text="${iterStat.index + 1}"></td>
+          <!-- ФИО студента -->
+          <td th:text="${performance.userFullName}"></td>
+          <!-- Скрытое поле для ID пользователя -->
+          <input type="hidden" name="userIds" th:value="${performance.userId}">
+          <!-- Поле для выбора присутствия -->
+          <td>
+            <select name="presenceIds" class="form-control" required>
+              <!-- Пустой вариант отображается по умолчанию, но не позволяет отправить форму -->
+              <option value="" disabled th:if="${performance.presenceId == null}" selected>Выберите присутствие</option>
+              <option value="1" th:selected="${performance.presenceId == 1}">Присутствовал(а)</option>
+              <option value="2" th:selected="${performance.presenceId == 2}">Отсутствовал(а)</option>
+              <option value="3" th:selected="${performance.presenceId == 3}">Уважительная причина</option>
+            </select>
+          </td>
+
+          <!-- Поле для выбора оценки -->
+          <td>
+            <select name="gradeIds" class="form-control" >
+              <option value="" th:if="${performance.gradeId == null}" selected></option>
+              <option value="2" th:selected="${performance.gradeId == 1}">1</option>
+              <option value="2" th:selected="${performance.gradeId == 2}">2</option>
+              <option value="3" th:selected="${performance.gradeId == 3}">3</option>
+              <option value="4" th:selected="${performance.gradeId == 4}">4</option>
+              <option value="5" th:selected="${performance.gradeId == 5}">5</option>
+            </select>
+          </td>
+        </tr>
+      </th:block>
+      </tbody>
+    </table>
+    <button type="submit" class="btn btn-success">Сохранить</button>
+  </form>
+</div>
+</body>
+</html>

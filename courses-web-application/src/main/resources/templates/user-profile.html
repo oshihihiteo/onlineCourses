@@ -28,7 +28,7 @@
                 <a class="nav-link" th:if="${role == 'ADMIN'}" href="/disciplines">Дисциплины</a>
                 <a class="nav-link" th:if="${role == 'TEACHER'}" href="/lessons/teacher">Занятия</a>
                 <a class="nav-link" th:if="${role == 'STUDENT'}" href="/lessons/student">Расписание</a>
-                <a class="nav-link" th:if="${role == 'STUDENT'}" href="/progress">Успеваемость</a>
+                <a class="nav-link" th:if="${role == 'TEACHER'}" href="/performances/discipline">Успеваемости</a>
             </nav>
         </div>
 
@@ -52,6 +52,10 @@
                     <p th:text="${user.issuedBy}" style="margin-left: 20px;"></p>
                     <p style="margin-left: 20px;" th:text="${user.issuedDate}"></p>
                     <p><strong>Адрес:</strong> <span th:text="${user.region} + ', г.' + ${user.city} + ', ул.' + ${user.street} + ', д.' + ${user.houseNumber} + (user.littera != null ? ${user.littera} : '')"></span></p>
+                    <a href="profile/edit" class="btn btn-primary">Редактировать профиль</a><br><br>
+                    <form action="/profile/delete" method="post">
+                        <button type="submit" class="btn btn-primary">Удалить профиль</button>
+                    </form>
                 </div>
             </div>
         </div>

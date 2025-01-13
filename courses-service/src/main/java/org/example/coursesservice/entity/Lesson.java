@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.sql.Date;
 import java.sql.Time;
 import java.util.List;
 
@@ -20,23 +21,21 @@ public class Lesson {
     private Long id;
 
     @Column(name = "start_time")
-    private Time startTime; //todo уточнить тип
+    private Time startTime;
     @Column(name = "end_time")
-    private Time endTime; //todo тут тоже
+    private Time endTime;
+    @Column(name = "date")
+    private Date date;
 
     @ManyToOne
     @JoinColumn(name = "lesson_type_id")
-    private LessonType lessonTypeId;
-
-    @ManyToOne
-    @JoinColumn(name = "timetable_id")
-    private Timetable timetableId;
+    private LessonType lessonType;
 
     @ManyToOne
     @JoinColumn(name = "group_id")
-    private Group groupId;
+    private Group group;
 
     @ManyToOne
     @JoinColumn(name = "discipline_id")
-    private Discipline disciplineId;
+    private Discipline discipline;
 }

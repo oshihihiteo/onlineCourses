@@ -28,10 +28,7 @@
                 <form th:if="${role == 'ADMIN'}" th:action="@{/courses/{id}/delete(id=${course.id})}" method="post">
                     <button type="submit" class="nav-link btn btn-link">Удалить</button>
                 </form>
-
-
-
-
+                <a class="nav-link" th:if="${role == 'ADMIN'}" th:href="@{/courses/{id}/group(id=${course.id})}">Создать группу</a>
             </nav>
         </div>
 
@@ -46,6 +43,9 @@
             <ul>
                 <li th:each="discipline : ${course.disciplines}" th:text="${discipline}">Дисциплина</li>
             </ul>
+                    <form th:if="${role == 'STUDENT'}" th:action="@{/courses/{id}/request(id=${course.id})}" method="post">
+                        <button type="submit" class="btn btn-primary">Записаться на курс</button>
+                    </form>
         </div>
     </div>
 </div>

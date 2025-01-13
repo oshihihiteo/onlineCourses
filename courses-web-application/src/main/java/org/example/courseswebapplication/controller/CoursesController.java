@@ -3,7 +3,7 @@ package org.example.courseswebapplication.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.client.CoursesRestClient;
 import org.example.courseswebapplication.entity.Course;
-import org.example.courseswebapplication.payload.NewCoursePayload;
+import org.example.courseswebapplication.entity.CreateOrEditCourseDTO;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -28,7 +28,7 @@ public class CoursesController {
     }
 
     @PostMapping("/create")
-    public String createCourse(NewCoursePayload coursePayload){
+    public String createCourse(CreateOrEditCourseDTO coursePayload){
         Course course = this.restClient.createCourse(coursePayload.name(),
                                         coursePayload.description(),
                                         coursePayload.price(),
