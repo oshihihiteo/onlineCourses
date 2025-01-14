@@ -4,13 +4,17 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.entity.*;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.client.MultipartBodyBuilder;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.ModelAndView;
 
 import java.sql.Date;
 import java.util.List;
@@ -137,4 +141,40 @@ public class UserRestClient {
             throw new IllegalArgumentException(exception);
         }
     }
+
+    public String uploadPhoto(MultipartFile file) {
+        String token = (String) session.getAttribute("token");
+        try {
+            MultipartBodyBuilder bodyBuilder = new MultipartBodyBuilder();
+            bodyBuilder.part("photo", file.getResource())
+                    .header(HttpHeaders.CONTENT_TYPE, MediaType.MULTIPART_FORM_DATA_VALUE);
+            
+            return restClient.post()
+                    .uri("/uploads")
+                    .header(HttpHeaders.AUTHORIZATION,"Bearer " + token)
+                    .contentType(MediaType.MULTIPART_FORM_DATA)
+                    .body(bodyBuilder.build())
+                    .retrieve()
+                    .body(String.class);
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to upload photo: " + e.getMessage(), e);
+        }
+    }
+
+    public Resource getPhotoUrl() {
+        String token = (String) session.getAttribute("token");
+        try {
+            return restClient.get()
+                    .uri("/uploads") // Путь к REST API, который возвращает фото
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + token)
+                    .accept(MediaType.MULTIPART_FORM_DATA)
+                    .retrieve()
+                    .toEntity(Resource.class) // Получаем URL
+                    .getBody();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to retrieve photo: " + e.getMessage(), e);
+        }
+    }
+
+
 }

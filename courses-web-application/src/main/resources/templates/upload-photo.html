@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Загрузка фото</title>
+</head>
+<body>
+<h1>Выберите фото</h1>
+<form action="/profile/photo" method="POST" enctype="multipart/form-data">
+    <label for="photo">Выбраний файл:</label>
+    <input type="file" id="photo" name="photo" accept="image/*" required>
+    <button type="submit">Загрузить</button>
+</form>
+</body>
+</html>

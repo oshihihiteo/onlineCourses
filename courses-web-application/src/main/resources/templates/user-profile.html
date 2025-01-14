@@ -38,9 +38,7 @@
             <div class="row">
                 <!-- Placeholder for photo -->
                 <div class="col-md-4 d-flex align-items-center justify-content-center border">
-                    <div class="photo-placeholder" style="width: 150px; height: 150px; background-color: #f0f0f0; border: 1px solid #ccc;">
-                        <!-- Empty block for photo -->
-                    </div>
+                    <img th:src="@{${user.photo}}" alt="Profile Photo" />
                 </div>
 
                 <!-- User information -->
@@ -53,6 +51,7 @@
                     <p style="margin-left: 20px;" th:text="${user.issuedDate}"></p>
                     <p><strong>Адрес:</strong> <span th:text="${user.region} + ', г.' + ${user.city} + ', ул.' + ${user.street} + ', д.' + ${user.houseNumber} + (user.littera != null ? ${user.littera} : '')"></span></p>
                     <a href="profile/edit" class="btn btn-primary">Редактировать профиль</a><br><br>
+                    <a href="profile/photo" class="btn btn-primary">Изменить фото</a><br><br>
                     <form action="/profile/delete" method="post">
                         <button type="submit" class="btn btn-primary">Удалить профиль</button>
                     </form>

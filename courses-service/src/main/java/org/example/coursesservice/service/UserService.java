@@ -18,6 +18,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 import java.util.Optional;
@@ -77,6 +78,7 @@ public class UserService implements UserDetailsService {
         user.setLogin(dto.getLogin());
         user.setEmail(dto.getEmail());
         user.setPassword(passwordEncoder.encode(dto.getPassword())); // Хэшируем пароль
+        user.setPhoto(null);
         user.setPhoneNumber(dto.getPhoneNumber());
         user.setRole(role); // Привязываем роль STUDENT
         user.setAddress(address); // Привязываем адрес
@@ -99,6 +101,7 @@ public class UserService implements UserDetailsService {
                 user.getSurname(),
                 user.getLogin(),
                 user.getEmail(),
+                user.getPhoto(),
                 user.getPhoneNumber(),
                 passportData.getPassportSeries(),
                 passportData.getPassportNumber(),
@@ -186,6 +189,19 @@ public class UserService implements UserDetailsService {
         this.userRepository.deleteById(user.getId());
         this.addressRepository.deleteById(address.getId());
         this.passportDataRepository.deleteById(passportData.getId());
+    }
+
+    public void updatePhoto(String login, String filePath){
+        User user = userRepository.findByLogin(login)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        user.setPhoto(filePath);
+        userRepository.save(user);
+    }
+
+    public String getPhoto(String login){
+        User user = userRepository.findByLogin(login)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+      return user.getPhoto();
     }
 }
 

@@ -15,6 +15,7 @@ public class UserProfileDTO {
     private String surname;
     private String login;
     private String email;
+    private String photo;
     private String phoneNumber;
 
     private String passportSeries;

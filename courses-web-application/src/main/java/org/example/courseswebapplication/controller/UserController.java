@@ -4,9 +4,12 @@ import jakarta.servlet.http.HttpSession;
 import lombok.RequiredArgsConstructor;
 import org.example.courseswebapplication.client.UserRestClient;
 import org.example.courseswebapplication.entity.*;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 @RequiredArgsConstructor
@@ -37,9 +40,17 @@ public class UserController {
     @GetMapping("/profile")
     public String getProfile(Model model) {
         UserProfileDTO user = this.userRestClient.getProfile();
+        System.out.println(user.photo());
         model.addAttribute("user", user);
+        long version = System.currentTimeMillis();
+        model.addAttribute("version", version);
         return "user-profile";
     }
+
+//    @GetMapping("/uploads")
+//    public String getPhoto(){
+//        return userRestClient.getPhotoUrl();
+//    }
 
     @GetMapping("/register")
     public String registerForm() {
@@ -67,7 +78,7 @@ public class UserController {
 
     @PostMapping("/profile/edit")
     public String editProfile(@ModelAttribute UserDataDTO dto, HttpSession session){
-        System.out.println("Ноые данные: " + dto);
+        System.out.println("Новые данные: " + dto);
         this.userRestClient.editUser(dto.name(), dto.patronymic(), dto.surname(),
                 dto.login(), dto.email(), dto.password(), dto.phoneNumber(),
                 dto.passportSeries(), dto.passportNumber(), dto.issuedBy(),
@@ -85,4 +96,14 @@ public class UserController {
         return "redirect:/login";
     }
 
-}
+    @GetMapping("profile/photo")
+    public String uploadPhotoForm(){
+        return "upload-photo";
+    }
+
+    @PostMapping("profile/photo")
+    public String uploadPhoto(@RequestParam("photo") MultipartFile file) {
+            userRestClient.uploadPhoto(file);
+            return "redirect:/profile";
+        }
+    }

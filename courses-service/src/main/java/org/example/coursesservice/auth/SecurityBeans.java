@@ -25,7 +25,10 @@ public class SecurityBeans {
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
                         // Разрешаем доступ к логину и регистрации для всех
-                        .requestMatchers(HttpMethod.POST, "/login", "/register").permitAll()
+
+                        .requestMatchers(HttpMethod.POST, "/login", "/register", "/uploads/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/{filename}").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
 
                         // Доступ для ADMIN к операциям редактирования и удаления
                         .requestMatchers(HttpMethod.POST, "/restapi/courses/create").hasRole("ADMIN")
